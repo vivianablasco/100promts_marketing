@@ -422,6 +422,138 @@
       color: #06d6a0;
     }
 
+    /* ─── LEAD MAGNET ─── */
+    .leadmagnet-bg {
+      background: linear-gradient(135deg, #0d0b1e 0%, #150c3a 50%, #0d0b1e 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .leadmagnet-bg::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 20% 50%, rgba(108,59,255,.2), transparent),
+        radial-gradient(ellipse 50% 40% at 80% 50%, rgba(255,107,53,.15), transparent);
+      pointer-events: none;
+    }
+    .leadmagnet-card {
+      max-width: 680px;
+      margin: 0 auto;
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(108,59,255,.35);
+      border-radius: 28px;
+      padding: 3.5rem 3rem;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 0 80px rgba(108,59,255,.15), 0 0 0 1px rgba(108,59,255,.1);
+    }
+    @media (max-width: 640px) {
+      .leadmagnet-card { padding: 2.5rem 1.5rem; }
+    }
+    .leadmagnet-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      background: linear-gradient(135deg, rgba(6,214,160,.15), rgba(6,214,160,.08));
+      border: 1px solid rgba(6,214,160,.35);
+      color: #06d6a0;
+      padding: .35rem 1.1rem;
+      border-radius: 50px;
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      margin-bottom: 1.4rem;
+    }
+    .leadmagnet-card h2 { margin-bottom: .8rem; }
+    .leadmagnet-sub {
+      color: var(--text-muted);
+      font-size: 1rem;
+      line-height: 1.7;
+      max-width: 520px;
+      margin: 0 auto 2rem;
+    }
+    .leadmagnet-includes {
+      display: flex;
+      flex-direction: column;
+      gap: .55rem;
+      background: rgba(255,255,255,.03);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.4rem 1.8rem;
+      margin-bottom: 2.2rem;
+      text-align: left;
+    }
+    .lm-item {
+      display: flex;
+      align-items: center;
+      gap: .7rem;
+      font-size: .93rem;
+      color: var(--text);
+    }
+    .lead-form { width: 100%; }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: .9rem;
+      margin-bottom: .9rem;
+    }
+    @media (max-width: 520px) {
+      .form-row { grid-template-columns: 1fr; }
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: .4rem;
+      text-align: left;
+    }
+    .form-group label {
+      font-size: .82rem;
+      font-weight: 600;
+      color: #c4b0ff;
+      letter-spacing: .03em;
+    }
+    .form-group input {
+      background: rgba(255,255,255,.06);
+      border: 1.5px solid rgba(255,255,255,.12);
+      border-radius: 10px;
+      padding: .85rem 1.1rem;
+      color: #fff;
+      font-size: .97rem;
+      font-family: inherit;
+      transition: border-color .2s, box-shadow .2s;
+      outline: none;
+      width: 100%;
+    }
+    .form-group input::placeholder { color: rgba(255,255,255,.3); }
+    .form-group input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(108,59,255,.2);
+    }
+    .lead-submit {
+      width: 100%;
+      justify-content: center;
+      font-size: 1.05rem;
+      padding: 1.05rem 2rem;
+      border: none;
+      cursor: pointer;
+      margin-bottom: .9rem;
+    }
+    .lead-submit:disabled { opacity: .65; cursor: not-allowed; transform: none !important; }
+    .form-privacy {
+      font-size: .78rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+    .lead-success {
+      padding: 2rem 1rem;
+    }
+    .success-icon { font-size: 3.5rem; margin-bottom: 1rem; }
+    .lead-success h3 { font-size: 1.5rem; font-weight: 800; margin-bottom: .6rem; color: #06d6a0; }
+    .lead-success p { color: var(--text-muted); font-size: .97rem; line-height: 1.7; }
+
     /* ─── FAQ ─── */
     .faq-list { max-width: 700px; margin: 0 auto; }
     .faq-item {
@@ -500,7 +632,10 @@
 <!-- NAV -->
 <nav>
   <div class="nav-logo">100 Prompts IA</div>
-  <a href="#pricing" class="nav-cta">Obtener ebook →</a>
+  <div style="display:flex;align-items:center;gap:.8rem;">
+    <a href="#prompts-gratis" style="font-size:.88rem;font-weight:600;color:#c4b0ff;text-decoration:none;opacity:.85;transition:opacity .2s;" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=.85">🎁 15 gratis</a>
+    <a href="#pricing" class="nav-cta">Obtener ebook →</a>
+  </div>
 </nav>
 
 <!-- HERO -->
@@ -627,6 +762,48 @@
         <div class="prompt-num">Prompt #45 · Copywriting</div>
         <p class="prompt-text">"Crea una página de ventas completa para [PRODUCTO/SERVICIO] usando la fórmula PAS (Problema → Agitación → Solución). Incluye: headline, subtítulo, descripción del problema, amplificación emocional, solución, beneficios, testimonios tipo y CTA final."</p>
         <span class="prompt-tag">💰 Sales Page</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEAD MAGNET - 15 PROMPTS GRATIS -->
+<section class="leadmagnet-bg" id="prompts-gratis">
+  <div class="container">
+    <div class="leadmagnet-card">
+      <div class="leadmagnet-badge">🎁 100% Gratis · Sin compromiso</div>
+      <h2>Recibe <span class="gradient-text">15 prompts para redes sociales</span> ahora mismo</h2>
+      <p class="leadmagnet-sub">
+        Déjanos tu nombre y email y te enviamos de inmediato 15 prompts listos para crear contenido que engancha en Instagram, LinkedIn y TikTok.
+      </p>
+      <div class="leadmagnet-includes">
+        <div class="lm-item"><span class="check">✓</span> 5 prompts para Instagram — posts, carruseles y stories</div>
+        <div class="lm-item"><span class="check">✓</span> 5 prompts para LinkedIn — autoridad y networking</div>
+        <div class="lm-item"><span class="check">✓</span> 5 prompts para TikTok / Reels — ideas de vídeo viral</div>
+      </div>
+
+      <form id="leadForm" class="lead-form" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="lead-name">Tu nombre</label>
+            <input type="text" id="lead-name" name="name" placeholder="Ana García" required autocomplete="given-name" />
+          </div>
+          <div class="form-group">
+            <label for="lead-email">Tu email</label>
+            <input type="email" id="lead-email" name="email" placeholder="ana@ejemplo.com" required autocomplete="email" />
+          </div>
+        </div>
+        <button type="submit" class="btn-primary lead-submit" id="leadSubmitBtn">
+          <span class="btn-text">🚀 Envíame los 15 prompts gratis</span>
+          <span class="btn-loading" style="display:none;">⏳ Enviando...</span>
+        </button>
+        <p class="form-privacy">🔒 Sin spam. Tus datos están seguros. Puedes darte de baja en cualquier momento.</p>
+      </form>
+
+      <div id="leadSuccess" style="display:none;" class="lead-success">
+        <div class="success-icon">🎉</div>
+        <h3>¡Ya están en camino!</h3>
+        <p>Revisa tu bandeja de entrada (y la carpeta de spam por si acaso).<br>En unos minutos tendrás tus 15 prompts listos para usar.</p>
       </div>
     </div>
   </div>
@@ -783,6 +960,43 @@
       arrow.classList.add('open');
     }
   }
+
+  // ─── LEAD FORM ───
+  // Conecta este formulario con tu servicio de email:
+  //   Formspree: cambia FORM_ENDPOINT por "https://formspree.io/f/TU_ID"
+  //   Mailchimp / ConvertKit / Brevo: usa su endpoint de API correspondiente
+  const FORM_ENDPOINT = ''; // <-- pega aquí tu endpoint
+
+  document.getElementById('leadForm').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    const btn = document.getElementById('leadSubmitBtn');
+    const nameVal = document.getElementById('lead-name').value.trim();
+    const emailVal = document.getElementById('lead-email').value.trim();
+
+    if (!nameVal || !emailVal) return;
+
+    btn.disabled = true;
+    btn.querySelector('.btn-text').style.display = 'none';
+    btn.querySelector('.btn-loading').style.display = 'inline';
+
+    try {
+      if (FORM_ENDPOINT) {
+        await fetch(FORM_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({ name: nameVal, email: emailVal })
+        });
+      } else {
+        // Sin endpoint configurado: simula un pequeño delay
+        await new Promise(r => setTimeout(r, 900));
+      }
+    } catch (_) {
+      // Muestra el éxito igualmente para no bloquear al usuario
+    }
+
+    document.getElementById('leadForm').style.display = 'none';
+    document.getElementById('leadSuccess').style.display = 'block';
+  });
 </script>
 
 </body>
